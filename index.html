@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#54209a">
+  <meta name="description" content="Vitta Nova Vida em Ordem: organize tarefas, metas e finanças em um só lugar.">
+  <title>Vida em Ordem | Vitta Nova</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <a class="brand" href="#" aria-label="Vitta Nova início">
+        <span class="brand-mark">V</span>
+        <span><strong>Vitta Nova</strong><small>VIDA EM ORDEM</small></span>
+      </a>
+      <nav class="nav" aria-label="Menu principal">
+        <button class="nav-link active" data-view="inicio">⌂ <span>Início</span></button>
+        <button class="nav-link" data-view="tarefas">✓ <span>Tarefas</span></button>
+        <button class="nav-link" data-view="financas">▤ <span>Finanças</span></button>
+        <button class="nav-link" data-view="metas">◎ <span>Metas</span></button>
+      </nav>
+      <div class="sidebar-note"><span class="sparkle">✦</span><p>Um passo de cada vez.<br><b>Você consegue!</b></p></div>
+      <small class="version">VITTA NOVA · VERSÃO 0.1</small>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <div><p class="eyebrow">SEU ESPAÇO, SEU RITMO</p><h1 id="page-title">Bom dia! ✨</h1></div>
+        <div class="date-pill" id="today-date"></div>
+      </header>
+
+      <section class="view active" id="view-inicio">
+        <div class="welcome-card">
+          <div><span class="welcome-label">SEJA BEM-VINDA</span><h2>Organize sua vida.<br><em>Valorize seu progresso.</em></h2>
+          <p>Pequenas ações de hoje constroem suas conquistas de amanhã.</p>
+          <button class="primary-btn" data-go="tarefas">Organizar meu dia <span>→</span></button></div>
+          <div class="welcome-art" aria-hidden="true"><div class="art-orbit">✦</div><div class="art-v">V</div><div class="art-dot"></div></div>
+        </div>
+        <div class="section-heading"><div><p class="eyebrow">VISÃO GERAL</p><h2>Seu resumo</h2></div></div>
+        <div class="stats-grid">
+          <article class="stat-card"><span class="stat-icon lilac">✓</span><span class="stat-label">Tarefas pendentes</span><strong id="pending-count">0</strong><small>Vamos por partes</small></article>
+          <article class="stat-card"><span class="stat-icon pink">◎</span><span class="stat-label">Metas ativas</span><strong id="goal-count">0</strong><small>Continue avançando</small></article>
+          <article class="stat-card"><span class="stat-icon green">R$</span><span class="stat-label">Saldo registrado</span><strong id="balance">R$ 0,00</strong><small>Controle suas movimentações</small></article>
+        </div>
+        <div class="section-heading"><div><p class="eyebrow">PARA COMEÇAR</p><h2>Seu próximo passo</h2></div></div>
+        <div class="quick-grid">
+          <button class="quick-card" data-go="tarefas"><span>＋</span><b>Adicionar tarefa</b><small>Não deixe nada passar.</small></button>
+          <button class="quick-card" data-go="financas"><span>＋</span><b>Registrar movimentação</b><small>Acompanhe seu dinheiro.</small></button>
+          <button class="quick-card" data-go="metas"><span>＋</span><b>Criar uma meta</b><small>Transforme planos em ações.</small></button>
+        </div>
+      </section>
+
+      <section class="view" id="view-tarefas">
+        <div class="section-heading"><div><p class="eyebrow">ORGANIZE SEU TEMPO</p><h2>Minhas tarefas</h2><p class="muted">Anote o que precisa ser feito e marque quando concluir.</p></div></div>
+        <form class="entry-form" id="task-form"><label for="task-input">Nova tarefa</label><div class="form-row"><input id="task-input" maxlength="100" placeholder="Ex.: estudar, pagar uma conta..." required><button class="primary-btn" type="submit">Adicionar</button></div></form>
+        <div class="list-card"><div class="list-head"><b>Minha lista</b><span id="task-total">0 tarefas</span></div><ul id="task-list" class="item-list"></ul><p class="empty-state" id="task-empty">Ainda não há tarefas. Que tal adicionar a primeira?</p></div>
+      </section>
+
+      <section class="view" id="view-financas">
+        <div class="section-heading"><div><p class="eyebrow">CUIDE DO SEU DINHEIRO</p><h2>Meu controle financeiro</h2><p class="muted">Registre entradas e saídas para acompanhar seu saldo.</p></div></div>
+        <div class="balance-card"><span>Saldo atual registrado</span><strong id="finance-balance">R$ 0,00</strong><small>Calculado com base nos lançamentos abaixo.</small></div>
+        <form class="entry-form" id="finance-form"><label for="finance-description">Nova movimentação</label><div class="form-grid"><input id="finance-description" maxlength="70" placeholder="Descrição" required><input id="finance-amount" type="number" min="0.01" step="0.01" placeholder="Valor (R$)" required><select id="finance-type" aria-label="Tipo"><option value="entrada">Entrada</option><option value="saida">Saída</option></select><button class="primary-btn" type="submit">Registrar</button></div></form>
+        <div class="list-card"><div class="list-head"><b>Movimentações</b><span id="finance-total">0 registros</span></div><ul id="finance-list" class="item-list"></ul><p class="empty-state" id="finance-empty">Nenhuma movimentação registrada ainda.</p></div>
+      </section>
+
+      <section class="view" id="view-metas">
+        <div class="section-heading"><div><p class="eyebrow">SEUS PLANOS IMPORTAM</p><h2>Minhas metas</h2><p class="muted">Defina objetivos e acompanhe seu progresso.</p></div></div>
+        <form class="entry-form" id="goal-form"><label for="goal-input">Nova meta</label><div class="form-row"><input id="goal-input" maxlength="100" placeholder="Ex.: guardar R$ 500, ler um livro..." required><button class="primary-btn" type="submit">Criar meta</button></div></form>
+        <div class="goal-grid" id="goal-list"></div><p class="empty-state" id="goal-empty">Suas metas aparecerão aqui. Escolha algo importante para você!</p>
+      </section>
+
+      <footer class="footer">Feito para simplificar sua rotina. <b>Vitta Nova</b> <span>✦</span></footer>
+    </main>
+  </div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="app.js"></script>
+</body>
+</html>

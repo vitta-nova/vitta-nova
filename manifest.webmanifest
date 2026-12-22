@@ -1,0 +1,14 @@
+{
+  "name": "Vitta Nova — Vida em Ordem",
+  "short_name": "Vida em Ordem",
+  "description": "Organize tarefas, metas e finanças com a Vitta Nova.",
+  "lang": "pt-BR",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#faf8fc",
+  "theme_color": "#54209a",
+  "icons": [
+    { "src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }
+  ]
+}
